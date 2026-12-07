@@ -1,22 +1,26 @@
-# SmartHome
+# SmartHome — Akıllı Ev Cihaz Yönetimi
 
-Java ile yazılmış, akıllı ev cihazlarını terminal menüsü üzerinden yöneten örnek uygulama.
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
+![OOP](https://img.shields.io/badge/Architecture-OOP-blue?style=flat)
+
+Java ile geliştirilmiş, akıllı ev cihazlarını kalıtım (inheritance) ve çok biçimlilik (polymorphism) kullanarak terminal menüsü üzerinden yöneten nesne yönelimli konsol uygulaması.
 
 ## Özellikler
 
-- Lamba ve robot süpürge nesneleri oluşturma
-- Cihaz adıyla arama
-- Cihazı açma ve kapatma
-- Cihazların durumunu listeleme
-- Pil seviyesi, lamba parlaklığı ve süpürge modu bilgilerini kullanma
-
-Cihaz sınıfları `src/devices` altında, uygulamanın giriş noktası `src/SmartHome.java` dosyasındadır.
+- **Cihaz Hiyerarşisi (`src/devices/`):**
+  - `Device` temel sınıfı üzerinden ortak cihaz yönetimi
+  - `SmartLamp`: Açma/kapama ve parlaklık seviyesi kontrolü
+  - `RobotVacuum`: Pil seviyesi ve çalışma modu yönetimi
+- **Terminal Menüsü (`SmartHome.java`):**
+  - Yeni lamba ve robot süpürge nesneleri oluşturma
+  - Cihaz adıyla arama yapma
+  - Cihazları açma, kapatma ve anlık durumlarını listeleme
 
 ## Gereksinimler
 
 - JDK (Java Development Kit)
 
-## Derleme ve çalıştırma
+## Derleme ve Çalıştırma
 
 Proje kök dizininde:
 
@@ -24,5 +28,3 @@ Proje kök dizininde:
 javac -d out src/devices/*.java src/SmartHome.java
 java -cp out SmartHome
 ```
-
-Program açıldığında cihaz sayısını ve her cihazın türüne göre istenen bilgileri girin. Daha sonra ana menüden cihazları arayıp yönetebilirsiniz.
